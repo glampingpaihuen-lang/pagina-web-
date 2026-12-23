@@ -1723,3 +1723,78 @@ button.wa-float { border: 0; cursor: pointer; padding: 0; }
 .is-editor section[data-edit].is-hover { outline-offset: -6px; }
 .is-editor section[data-edit].is-edited,
 .is-editor section[data-edit].is-selected { outline-offset: -6px; }
+
+/* ---------- ¿Cómo llegar? ---------- */
+.hero-arrival { margin-top: 1.6rem; display: flex; justify-content: center; }
+.arrival-btn {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  padding: 0.78rem 1.5rem; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  color: #fff; font: inherit; font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer;
+  transition: background 0.35s var(--ease), border-color 0.35s var(--ease), transform 0.35s var(--ease);
+}
+.arrival-btn svg { color: #e2cf9f; }
+.arrival-btn:hover { background: rgba(255, 255, 255, 0.22); border-color: #e2cf9f; transform: translateY(-2px); }
+
+.arrival {
+  position: fixed; inset: 0; z-index: 400;
+  display: grid; place-items: center; padding: 1.25rem;
+  background: rgba(8, 14, 11, 0.6);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  overflow-y: auto;
+}
+.arrival-panel {
+  position: relative; width: min(940px, 100%);
+  padding: 2rem 1.75rem 1.75rem; border-radius: 28px;
+  background: linear-gradient(160deg, rgba(28, 38, 33, 0.94), rgba(14, 20, 17, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 40px 100px -30px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+.arrival-close {
+  position: absolute; top: 1.1rem; right: 1.1rem;
+  width: 40px; height: 40px; border-radius: 50%; border: 0;
+  display: grid; place-items: center; cursor: pointer;
+  background: rgba(255, 255, 255, 0.08); color: #fff;
+  transition: background 0.25s;
+}
+.arrival-close:hover { background: rgba(255, 255, 255, 0.18); }
+.arrival-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.4rem; padding-right: 3rem; }
+.arrival-pin {
+  flex: none; width: 52px; height: 52px; border-radius: 50%;
+  display: grid; place-items: center; color: #1b2620;
+  background: linear-gradient(135deg, #ecd9a6, #c4a062);
+  box-shadow: 0 10px 24px -10px rgba(196, 160, 98, 0.9);
+}
+.arrival-title { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(1.8rem, 3.2vw, 2.4rem); line-height: 1.05; margin: 0; }
+.arrival-title em { color: #e2cf9f; }
+.arrival-place { margin: 0.3rem 0 0; color: rgba(255, 255, 255, 0.68); font-size: 0.9rem; }
+.arrival-media { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.arrival-media.is-map-only { grid-template-columns: 1fr; }
+.arrival-video, .arrival-map {
+  position: relative; aspect-ratio: 16 / 11; border-radius: 18px; overflow: hidden;
+  background: #000; border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.arrival-media.is-map-only .arrival-map { aspect-ratio: 16 / 8; }
+.arrival-video video, .arrival-video iframe, .arrival-map iframe {
+  position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: contain;
+}
+.arrival-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.4rem; }
+.arrival-actions .btn--ghost { color: #fff; border-color: rgba(255, 255, 255, 0.35); }
+
+@media (max-width: 760px) {
+  .arrival { place-items: start center; padding: 0.75rem; }
+  .arrival-panel { padding: 1.4rem 1rem 1.1rem; border-radius: 22px; margin: auto 0; }
+  .arrival-head { gap: 0.75rem; margin-bottom: 1rem; }
+  .arrival-pin { width: 44px; height: 44px; }
+  .arrival-media { grid-template-columns: 1fr; gap: 0.75rem; }
+  .arrival-video { aspect-ratio: 4 / 5; max-height: 52vh; }
+  .arrival-map, .arrival-media.is-map-only .arrival-map { aspect-ratio: 4 / 3; }
+  .arrival-actions { flex-direction: column; }
+  .arrival-actions .btn { width: 100%; justify-content: center; }
+  .hero-arrival { margin-top: 1.1rem; }
+  .arrival-btn { padding: 0.68rem 1.25rem; font-size: 0.72rem; }
+}

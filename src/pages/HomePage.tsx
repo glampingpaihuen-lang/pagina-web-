@@ -1,3 +1,4 @@
+import { ArrivalButton } from '../components/ArrivalModal';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react';
@@ -97,6 +98,7 @@ export function HomePage() {
           <motion.p className="hero-brand" {...appear(0.1)} {...ed('home.hero_kicker', 'text', 'Texto pequeño de la portada')}>{h.hero_kicker}</motion.p>
           <SplitText as="h1" text={h.hero_title} className="hero-title hero-title--d" play={introDone} delay={0.25} stagger={0.09} edit={ed('home.hero_title', 'title', 'Frase principal de la portada')} />
           <motion.p className="hero-sub hero-sub--d" {...appear(0.85)} {...ed('home.hero_subtitle', 'text', 'Texto secundario de la portada')}>{h.hero_subtitle}</motion.p>
+          <motion.div className="hero-arrival" {...appear(1)}><ArrivalButton /></motion.div>
         </motion.div>
 
         {!h.hero_video && slides.length > 1 && (
