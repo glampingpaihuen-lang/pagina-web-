@@ -10,7 +10,6 @@ import { Parallax } from '../components/Parallax';
 import { SplitText } from '../components/SplitText';
 import { UnitCard } from '../components/UnitCard';
 import { FeatureList } from '../components/FeatureList';
-import { ServicesMosaic } from '../components/ServicesMosaic';
 import { Gallery } from '../components/Gallery';
 import { ReserveBand } from '../components/ReserveBand';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
@@ -73,17 +72,9 @@ export function HotelPage() {
         </section>
       )}
 
-      <section className="section section--forest">
-        <div className="container amenities">
-          <SectionHeading kicker={h.services_heading.kicker} index="04" title={h.services_heading.title} align="left" light path="hotel.services_heading" />
-          <div className="svc-desktop"><FeatureList items={h.services} path="hotel.services" label="Servicios (uno por línea)" /></div>
-          <ServicesMosaic items={h.services} photos={h.services_photos} />
-        </div>
-      </section>
-
       <section className="section">
         <div className="container">
-          <SectionHeading index="05" kicker={h.gallery.kicker} title={h.gallery.title} path="hotel.gallery" />
+          <SectionHeading index="04" kicker={h.gallery.kicker} title={h.gallery.title} path="hotel.gallery" />
           <div {...ed('link:/admin/galerias', 'link', 'Galería del Hotel')}><Gallery items={gallery.data ?? []} limit={9} /></div>
         </div>
       </section>
