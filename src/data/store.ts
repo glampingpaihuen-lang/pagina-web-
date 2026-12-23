@@ -35,8 +35,9 @@ export interface Store {
   signOut(): Promise<void>;
 }
 
-const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
+// Datos públicos de la base de datos (la clave publicable está hecha para ir en la página).
+const url = (import.meta.env.VITE_SUPABASE_URL as string | undefined) || 'https://xvhosiwxylrspdnplsjp.supabase.co';
+const key = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined) || 'sb_publishable_QqcABvgRHZO7CZVSiL7bGQ_3w0fFuoq';
 
 export const store: Store =
   url && key && !url.includes('xxxx') ? createSupabaseStore(url, key) : createLocalStore();

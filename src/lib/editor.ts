@@ -10,7 +10,7 @@ const FLAG = 'rosalinda-editor';
 const inFrame = typeof window !== 'undefined' && window.parent !== window;
 
 /** Dirección del panel publicado (los paneles en este computador se aceptan en cualquier puerto). */
-const CONFIGURED_ADMIN = (import.meta.env.VITE_ADMIN_URL as string | undefined) || '';
+const CONFIGURED_ADMIN = (import.meta.env.VITE_ADMIN_URL as string | undefined) || 'https://panel-admin-five-rho.vercel.app';
 const isLocal = (origin: string) => /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(origin);
 function allowedOrigin(origin: string) {
   if (!origin) return false;
